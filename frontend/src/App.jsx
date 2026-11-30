@@ -1,5 +1,6 @@
 import "./App.css";
 import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { Route, Routes } from "react-router-dom";
@@ -8,6 +9,8 @@ import MyResumes from "./pages/MyResumes";
 import ResumeDetails from "./pages/ResumeDetails";
 import ResumeAnalysis from "./pages/ResumeAnalysis";
 import JobMatch from "./pages/JobMatch";
+import MockInterview from "./pages/MockInterview";
+import InterviewSession from "./pages/interviewSession";
 
 
 function App() {
@@ -15,6 +18,8 @@ function App() {
     <Routes>
       {/* Public Route */}
       <Route path="/" element={<Login />} />
+
+      <Route path="/signup" element={<Signup />} />
 
       {/* Protected Routes */}
       <Route
@@ -62,7 +67,7 @@ function App() {
         }
       />
 
-      <Route 
+      <Route
         path="/jobMatch/:id"
         element={
           <ProtectedRoute>
@@ -71,7 +76,23 @@ function App() {
         }
       />
 
+      <Route
+        path="/mock-interview/:id"
+        element={
+          <ProtectedRoute>
+            <MockInterview />
+          </ProtectedRoute>
+        }
+      />
 
+      <Route
+        path="/interview-session/:id"
+        element={
+          <ProtectedRoute>
+            <InterviewSession />
+          </ProtectedRoute>
+        }
+      />
 
     </Routes>
   );

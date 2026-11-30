@@ -21,6 +21,12 @@ const aiRoute = require("./routes/aiRoutes");
 
 const jobMatchRoute = require("./routes/jobMatchRoute");
 
+const interviewRoute = require("./routes/interviewRoute");
+
+const interviewEvaluateRoute = require("./routes/interviewEvaluateRoute");
+
+const interviewHistoryRoute = require("./routes/interviewHistoryRoute");
+
 const connectDB = require("./config/db");
 
 connectDB();
@@ -49,6 +55,11 @@ app.use("/api/ai", aiRoute);
 
 app.use("/api/job-match", jobMatchRoute)
 
+app.use("/api/interview", interviewEvaluateRoute);
+
+app.use("/api/interview", interviewRoute);
+
+app.use("/api/interview", interviewHistoryRoute);
 
 app.get("/", (req, res) => {
     res.send("Backend is running");

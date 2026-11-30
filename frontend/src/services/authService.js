@@ -1,6 +1,17 @@
 import axios from 'axios';
 
-const API_URL = "http://localhost:5000/api/users";
+const API_URL = "http://localhost:5000/api/users";  
+
+// REGISTER API
+export const registerUser = async (userData) => {
+
+    const response = await axios.post(
+        `${API_URL}/register`,
+        userData
+    );
+
+    return response.data;
+};
 
 
 // Login API
@@ -12,7 +23,7 @@ export const loginUser = async (userData) => {
     );
 
     return response.data;
-}
+};
 
 
 // Get logged-in user

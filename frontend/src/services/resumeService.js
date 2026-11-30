@@ -41,26 +41,33 @@ export const getMyResumes = async () => {
 }
 
 
-export const getResumeById = async (id) => {
+export const getResumeById =
+    async (id) => {
 
-    const token = localStorage.getItem("token");
+        const token =
+            localStorage.getItem(
+                "token"
+            );
 
-    const response = await axios.get(
-        `${API_URL}/${id}`,
+        const response =
+            await axios.get(
 
-        {
-            headers: {
-                Authorization:
-                    `Bearer ${token}`,
-            }
-        }
-    );
+                `http://localhost:5000/api/resume/${id}`,
 
-    return response.data;
-};
+                {
+                    headers: {
+                        Authorization:
+                            `Bearer ${token}`
+                    }
+                }
+
+            );
+
+        return response.data;
+    };
 
 
-export const deleteResume = async (id)=> {
+export const deleteResume = async (id) => {
     const token = localStorage.getItem("token");
 
     const response = await axios.delete(

@@ -33,6 +33,32 @@ const resumeSchema = new mongoose.Schema(
       default: null,
     },
 
+    mockInterview: {
+      type: Object,
+      default: null
+    },
+
+    interviewResults: [
+      {
+        question: String,
+
+        answer: String,
+
+        score: Number,
+
+        strengths: [String],
+
+        weaknesses: [String],
+
+        improvedAnswer: String,
+
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+
   },
 
   {
