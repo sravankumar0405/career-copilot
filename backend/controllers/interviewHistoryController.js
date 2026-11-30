@@ -42,6 +42,14 @@ const getInterviewHistory = async (req, res) => {
                     )
                 : 0;
             
+
+            const latestScore = results.length
+                    ? results[
+                        results.length - 1
+                    ].score
+                    : 0;
+            
+
             res.status(200).json({
                 success: true,
                 summary: {
@@ -50,7 +58,9 @@ const getInterviewHistory = async (req, res) => {
                     
                     averageScore,
 
-                    highestScore
+                    highestScore,
+
+                    latestScore
                 },
 
                 history: results

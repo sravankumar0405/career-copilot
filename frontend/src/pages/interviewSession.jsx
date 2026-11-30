@@ -42,7 +42,7 @@ function InterviewSession() {
             const resume =
                 data.resume;
             console.log(resume);
-            
+
 
             const allQuestions = [
 
@@ -190,7 +190,7 @@ function InterviewSession() {
                             className="bg-indigo-600 h-3 rounded-full"
                             style={{
                                 width: `${((currentIndex + 1) /
-                                        questions.length) *
+                                    questions.length) *
                                     100
                                     }%`,
                             }}
@@ -343,9 +343,21 @@ function InterviewSession() {
 
                         ) : (
 
-                            <div className="bg-green-100 text-green-700 p-6 rounded-xl font-semibold">
-                                🎉 Interview Session Completed
-                            </div>
+                            <>
+                                <div className="bg-green-100 text-green-700 p-6 rounded-xl font-semibold">
+                                    🎉 Interview Session Completed
+                                </div>
+
+                                <Link
+                                    to={`/interview-history/${resume._id}`}
+                                    className="bg-slate-700 hover:bg-slate-800 text-white px-4 py-2 rounded-lg"
+                                >
+                                    View History
+                                </Link>
+
+                            </>
+
+
 
                         )}
 

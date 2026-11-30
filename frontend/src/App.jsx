@@ -11,6 +11,7 @@ import ResumeAnalysis from "./pages/ResumeAnalysis";
 import JobMatch from "./pages/JobMatch";
 import MockInterview from "./pages/MockInterview";
 import InterviewSession from "./pages/interviewSession";
+import InterviewHistory from "./pages/InterviewHistory";
 
 
 function App() {
@@ -90,6 +91,15 @@ function App() {
         element={
           <ProtectedRoute>
             <InterviewSession />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/interview-history/:id"
+        element={
+          <ProtectedRoute>
+            <InterviewHistory />
           </ProtectedRoute>
         }
       />
