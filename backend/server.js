@@ -27,6 +27,8 @@ const interviewEvaluateRoute = require("./routes/interviewEvaluateRoute");
 
 const interviewHistoryRoute = require("./routes/interviewHistoryRoute");
 
+const careerRoadmapRoute = require("./routes/careerRoadmapRoute");
+
 const connectDB = require("./config/db");
 
 connectDB();
@@ -60,6 +62,8 @@ app.use("/api/interview", interviewEvaluateRoute);
 app.use("/api/interview", interviewRoute);
 
 app.use("/api/interview", interviewHistoryRoute);
+
+app.use("/api/career-roadmap", careerRoadmapRoute);
 
 app.get("/", (req, res) => {
     res.send("Backend is running");

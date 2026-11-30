@@ -38,6 +38,11 @@ const resumeSchema = new mongoose.Schema(
       default: null
     },
 
+    careerRoadmap: {
+      type: Object,
+      default: null
+    },
+
     interviewResults: [
       {
         question: String,
