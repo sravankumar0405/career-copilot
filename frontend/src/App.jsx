@@ -12,7 +12,7 @@ import JobMatch from "./pages/JobMatch";
 import MockInterview from "./pages/MockInterview";
 import InterviewSession from "./pages/interviewSession";
 import InterviewHistory from "./pages/InterviewHistory";
-
+import CareerRoadmap from "./pages/CareerRoadmap";
 
 function App() {
   return (
@@ -100,6 +100,15 @@ function App() {
         element={
           <ProtectedRoute>
             <InterviewHistory />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/career-roadmap/:id"
+        element={
+          <ProtectedRoute>
+            <CareerRoadmap />
           </ProtectedRoute>
         }
       />

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import { getInterviewHistory } from "../services/interviewHistory";
 
@@ -130,7 +130,7 @@ function InterviewHistory() {
 
                 {/* HISTORY TABLE */}
 
-                <div className="bg-white rounded-xl shadow-md mt-8 overflow-hidden">
+                <div className="bg-white rounded-xl shadow-md mt-8 mb-8 overflow-hidden">
 
                     <div className="p-6 border-b">
 
@@ -178,7 +178,7 @@ function InterviewHistory() {
                                             key={index}
                                             className="border-t hover:bg-gray-50"
                                         >
-                                            <td className="p-4" max-w-md>
+                                            <td className="p-4 max-w-md">
 
                                                 <p className="truncate">
                                                     {item.question}
@@ -219,7 +219,17 @@ function InterviewHistory() {
                         </div>
                     )
                     }
+
+
                 </div>
+
+
+                <Link
+                    to={`/career-roadmap/${id}`}
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-md "
+                >
+                    Career Roadmap
+                </Link>
             </div>
         </div>
     )
