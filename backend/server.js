@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
 
-dotenv.config(); 
+dotenv.config();
 
 console.log(
   "Gemini API key loaded:",
@@ -28,6 +28,8 @@ const interviewEvaluateRoute = require("./routes/interviewEvaluateRoute");
 const interviewHistoryRoute = require("./routes/interviewHistoryRoute");
 
 const careerRoadmapRoute = require("./routes/careerRoadmapRoute");
+
+const applicationRoute = require("./routes/applicationRoute");
 
 const connectDB = require("./config/db");
 
@@ -65,15 +67,18 @@ app.use("/api/interview", interviewHistoryRoute);
 
 app.use("/api/career-roadmap", careerRoadmapRoute);
 
+
+app.use("/api/applications", applicationRoute);
+
 app.get("/", (req, res) => {
-    res.send("Backend is running");
+  res.send("Backend is running");
 
 })
 
 const PORT = 5000;
 
-app.listen(PORT, ()=> {
-    console.log(`Server Running On ${PORT}`)
+app.listen(PORT, () => {
+  console.log(`Server Running On ${PORT}`)
 });
 
 
