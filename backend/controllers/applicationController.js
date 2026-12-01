@@ -1,89 +1,122 @@
-const Application = require("../models/Application");
+const Application =
+    require("../models/Application");
 
 const createApplication =
     async (req, res) => {
 
         try {
 
-            const application = await Application.create({
+            const application =
+                await Application.create({
 
-                user: req.user.id,
+                    user: req.user.id,
 
-                company: req.body.company,
+                    company:
+                        req.body.company,
 
-                role: req.body.role,
+                    role:
+                        req.body.role,
 
-                status: req.body.status
-            });
+                    status:
+                        req.body.status
 
-            res.status(200).json({
+                });
+
+            res.status(201).json({
+
                 success: true,
+
                 application
+
             });
 
         } catch (error) {
 
             res.status(500).json({
+
                 success: false,
+
                 message: error.message
+
             });
+
         }
+
     };
 
+const getApplications =
+    async (req, res) => {
 
-const getApplications = async (req, res) => {
+        try {
 
-    try {
+            const applications =
+                await Application.find({
 
-        const applications = await Application.find({
+                    user: req.user.id
 
-            user: req.user.id
-        });
+                });
 
-        res.status(200).json({
-            success: true,
-            applications
-        })
+            res.status(200).json({
 
-    } catch (error) {
+                success: true,
 
-        res.status(500).json({
-            success: false,
-            message: error.message
-        })
-    }
-};
+                applications
 
+            });
 
-const updateApplication = async (req, res) => {
+        } catch (error) {
 
-    try {
+            res.status(500).json({
 
-        const application = await Application.findByIdAndUpdate(
+                success: false,
 
-            req.params.id,
+                message: error.message
 
-            {
-                status: req.body.status
-            },
+            });
 
-            { new: true }
-        );
+        }
 
-        res.status(200).json({
-            success: true,
-            application
-        });
+    };
 
-    } catch (error) {
+const updateApplication =
+    async (req, res) => {
 
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-};
+        try {
 
+            const application =
+                await Application.findByIdAndUpdate(
+
+                    req.params.id,
+
+                    {
+                        status: req.body.status
+                    },
+
+                    { new: true }
+
+                );
+
+            res.status(200).json({
+
+                success: true,
+
+                application
+
+            });
+
+        } catch (error) {
+
+            res.status(500).json({
+
+                success: false,
+
+                message: error.message
+
+            });
+
+        }
+
+    };
 
 const deleteApplication =
     async (req, res) => {
@@ -115,7 +148,6 @@ const deleteApplication =
         }
 
     };
-
 
 module.exports = {
     createApplication,

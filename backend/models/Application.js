@@ -27,7 +27,7 @@ const applicationSchema = new mongoose.Schema(
                 "Rejected",
                 "Offer"
             ],
-            default: null
+            default: "Applied"
         },
 
         applicationDate: {

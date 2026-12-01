@@ -13,6 +13,8 @@ import MockInterview from "./pages/MockInterview";
 import InterviewSession from "./pages/interviewSession";
 import InterviewHistory from "./pages/InterviewHistory";
 import CareerRoadmap from "./pages/CareerRoadmap";
+import ApplicationTracker from "./pages/ApplicationTracker";
+
 
 function App() {
   return (
@@ -109,6 +111,16 @@ function App() {
         element={
           <ProtectedRoute>
             <CareerRoadmap />
+          </ProtectedRoute>
+        }
+      />
+
+
+      <Route
+        path="/applications"
+        element={
+          <ProtectedRoute>
+            <ApplicationTracker />
           </ProtectedRoute>
         }
       />
