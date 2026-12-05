@@ -31,6 +31,8 @@ const careerRoadmapRoute = require("./routes/careerRoadmapRoute");
 
 const applicationRoute = require("./routes/applicationRoute");
 
+const dashboardRoute = require("./routes/dashboardRoute");
+
 const connectDB = require("./config/db");
 
 connectDB();
@@ -69,6 +71,8 @@ app.use("/api/career-roadmap", careerRoadmapRoute);
 
 
 app.use("/api/applications", applicationRoute);
+
+app.use("/api/dashboard", dashboardRoute);
 
 app.get("/", (req, res) => {
   res.send("Backend is running");
