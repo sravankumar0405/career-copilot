@@ -1,86 +1,104 @@
 const Resume = require("../models/Resume");
 const Application = require("../models/Application");
 
-const getDashboard = async (req, res) => {
+const getDashboard =
+async (req, res) => {
 
-    try {
+  try {
 
-        const resumes = await Resume.findById({
-            user: req.user.id
-        });
+    const resumes =
+      await Resume.find({
+        user: req.user.id
+      });
 
-        const applications = await Application.find({
-            user: req.user.id
-        });
+    const applications =
+      await Application.find({
+        user: req.user.id
+      });
 
-        let atsScore = 0;
-        let matchScore = 0;
-        let averageInterviewScore = 0;
+    let atsScore = 0;
+    let matchScore = 0;
+    let averageInterviewScore = 0;
 
-        if (resumes.length > 0) {
+    if (
+      resumes.length > 0
+    ) {
 
-            const latestResume = 
-                resumes[
-                    resumes.length - 1
-                ];
-            
-            atsScore = 
-                latestResume
-                ?.aiAnalysis
-                ?.atsScore || 0;
-            
-            matchScore = 
-                latestResume
-                    ?.jobMatchAnalysis
-                    ?.matchScore || 0;
-                
-            const results = 
-                latestResume
-                    ?.interviewResults || []
-                    
-            if (
-                results.length > 0
-            ) {
+      const latestResume =
+        resumes[
+          resumes.length - 1
+        ];
 
-                averageInterviewScore = 
-                    (
-                        results.reduce(
-                            (sum, item) => sum + item.score,
-                            0
-                        ) /
-                        results.length
-                    ).toFixed(1)
-            }
-        }
+      atsScore =
+        latestResume
+          ?.aiAnalysis
+          ?.atsScore || 0;
 
-        res.json({
-            success: true,
-            stats: {
+      matchScore =
+        latestResume
+          ?.jobMatchAnalysis
+          ?.matchScore || 0;
 
-                atsScore,
+      const results =
+        latestResume
+          ?.interviewResults || [];
 
-                matchScore,
+      if (
+        results.length > 0
+      ) {
 
-                averageInterviewScore,
+        averageInterviewScore =
+          (
+            results.reduce(
+              (
+                sum,
+                item
+              ) =>
+                sum +
+                item.score,
+              0
+            ) /
+            results.length
+          ).toFixed(1);
 
-                applications: 
-                    applications.length
-            },
+      }
 
-            resumes,
-
-            applications
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: error.message
-        })
     }
+
+    res.json({
+
+      success: true,
+
+      stats: {
+
+        atsScore,
+
+        matchScore,
+
+        averageInterviewScore,
+
+        applications:
+          applications.length
+
+      },
+
+      resumes,
+
+      applications
+
+    });
+
+  } catch (error) {
+
+    res.status(500).json({
+      success:false,
+      message:error.message
+    });
+
+  }
+
 };
 
 module.exports = {
-    getDashboard
-}
+  getDashboard
+};

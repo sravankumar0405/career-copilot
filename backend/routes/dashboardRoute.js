@@ -1,11 +1,18 @@
-const express = require("express");
+const express =
+    require("express");
 
-const router = express.Router();
+const router =
+    express.Router();
 
-const protect = require("../middleware/authMiddleware");
+const protect =
+    require("../middleware/authMiddleware");
 
-const { getDashboard } = require("../controllers/dashboardController");
-
+const {
+    getDashboard
+} =
+    require(
+        "../controllers/dashboardController"
+    );
 
 router.get(
     "/",
