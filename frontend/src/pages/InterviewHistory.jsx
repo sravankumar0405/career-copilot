@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { getInterviewHistory } from "../services/interviewHistory";
+import { toast } from "react-toastify";
 
 function InterviewHistory() {
     const { id } = useParams();

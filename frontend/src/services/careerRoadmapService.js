@@ -9,7 +9,7 @@ export const generateCareerRoadmap = async ( id, targetRole) => {
 
     const response = await axios.post(
 
-        `${API_URL}/${id}`,
+        API_URL,
 
         {
             targetRole

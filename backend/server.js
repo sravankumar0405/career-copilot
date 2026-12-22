@@ -42,18 +42,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/users", userRoutes)
+app.use("/api/user", userRoutes)
 
 app.use("/api/users", authRoutes);
 
 app.use("/api/resume", uploadRoute);
 
-app.use(
-  "/uploads",
-  express.static(
-    path.join(__dirname, "uploads")
-  )
-);
 app.use("/api/resume", getRusumeRoute);
 
 app.use("/api/ai", aiRoute);

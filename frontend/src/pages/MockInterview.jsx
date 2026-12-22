@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { generateInterview } from "../services/interviewService";
+import { toast } from "react-toastify";
 
 
 function MockInterview() {
@@ -15,9 +16,9 @@ function MockInterview() {
     const handlegenerate = async () => {
 
         if (!jobDescription.trim()) {
-            alert(
-                "Please paste a Job Description"
-            );
+            toast.success(
+                "Job Description Required"
+            )
             return;
         }
 

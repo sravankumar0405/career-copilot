@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { generateCareerRoadmap } from "../services/careerRoadmapService";
+import { toast } from "react-toastify";
 
 function CareerRoadmap() {
     const { id } = useParams();
@@ -14,7 +15,9 @@ function CareerRoadmap() {
     const handleGenerate = async () => {
 
         if (!targetRole.trim()) {
-            alert("Enter Target role");
+            toast.success(
+                "Please Enter the Taget Role"
+            )
             return;
         }
 

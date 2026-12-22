@@ -1,13 +1,9 @@
+import { createContext, useContext, useState } from "react";
 
-import { createContext, useState } from "react";
-
-export const AuthContext = createContext(null);
+const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-
-  const [token, setToken] = useState(
-    () => localStorage.getItem("token")
-  );
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
 
   const login = (newToken) => {
     localStorage.setItem("token", newToken);
@@ -15,19 +11,18 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    // 1. Remove JWT from storage
     localStorage.removeItem("token");
+
+    // 2. Clear React state
     setToken(null);
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        setToken,
-        login,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={{ token, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
 };
+
+export const useAuth = () => useContext(AuthContext);

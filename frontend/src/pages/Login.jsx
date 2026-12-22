@@ -2,7 +2,7 @@
 import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../services/authService";
-import { AuthContext } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -11,7 +11,7 @@ function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const { login } = useContext(AuthContext);
+    const { login } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -42,134 +42,7 @@ function Login() {
 
 
     return (
-        // <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-4">
-
-        //     <div className="w-full max-w-md">
-
-        //         {/* BRAND */}
-
-        //         <div className="text-center mb-4">
-        //             <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-indigo-600 text-white text-xl font-bold shadow-lg">
-        //                 AI
-        //             </div>
-
-        //             <h1 className="text-2xl font-bold text-slate-800 mt-2">
-        //                 Welcome Back
-        //             </h1>
-
-        //             <p className="text-sm text-slate-500 mt-1">
-        //                 Sign in to continue your journey
-        //             </p>
-        //         </div>
-
-        //         {/* LOGIN CARD */}
-
-        // <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-7 border border-slate-200">
-
-        //     <div className="mb-5">
-        //         <h2 className="text-xl font-bold text-slate-800">
-        //             Login to your account
-        //         </h2>
-
-        //         <p className="text-sm text-slate-500 mt-1">
-        //             Enter your credentials below.
-        //         </p>
-        //     </div>
-
-        //     <form onSubmit={handleSubmit} className="space-y-4">
-
-        //         {/* EMAIL */}
-
-        //         <div>
-        //             <label htmlFor="email"
-        //                 className="block text-sm font-semibold text-slate-700 mb-1.5">
-        //                 Email Address
-        //             </label>
-
-        //             <input
-        //                 id="email"
-        //                 type="email"
-        //                 placeholder="you@example.com"
-        //                 value={email}
-        //                 onChange={(e) => setEmail(e.target.value)}
-        //                 required
-        //                 autoComplete="email"
-        //                 className="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-slate-50 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-        //             />
-        //         </div>
-
-        //         {/* PASSWORD */}
-
-        //         <div>
-        //             <label htmlFor="password"
-        //                 className="block text-sm font-semibold text-slate-700 mb-1.5">
-        //                 Password
-        //             </label>
-
-        //             <div className="relative">
-        //                 <input
-        //                     id="password"
-        //                     type={showPassword ? "text" : "password"}
-        //                     placeholder="Enter your password"
-        //                     value={password}
-        //                     onChange={(e) => setPassword(e.target.value)}
-        //                     required
-        //                     autoComplete="current-password"
-        //                     className="w-full px-4 py-2.5 pr-20 rounded-lg border border-slate-300 bg-slate-50 outline-none focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
-        //                 />
-
-        //                 <button
-        //                     type="button"
-        //                     onClick={() => setShowPassword(!showPassword)}
-        //                     className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-indigo-600"
-        //                 >
-        //                     {showPassword ? "Hide" : "Show"}
-        //                 </button>
-        //             </div>
-        //         </div>
-
-        //         {/* ERROR */}
-
-        //         {error && (
-        //             <div className="bg-red-50 border border-red-200 text-red-600 text-sm p-3 rounded-lg">
-        //                 {error}
-        //             </div>
-        //         )}
-
-        //         {/* LOGIN BUTTON */}
-
-        //         <button
-        //             type="submit"
-        //             disabled={loading}
-        //             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition disabled:opacity-60"
-        //         >
-        //             {loading ? "Signing in..." : "Sign In"}
-        //         </button>
-
-        //     </form>
-
-        //     {/* SIGNUP LINK */}
-
-        //     <div className="mt-5 text-center border-t border-slate-200 pt-4">
-        //         <p className="text-sm text-slate-500">
-        //             Don't have an account?{" "}
-        //             <Link to="/signup"
-        //                 className="text-indigo-600 font-semibold hover:text-indigo-800">
-        //                 Create Account
-        //             </Link>
-        //         </p>
-        //     </div>
-
-        // </div>
-
-        //         <p className="text-center text-xs text-slate-400 mt-4">
-        //             Secure authentication · Your data stays protected
-        //         </p>
-
-        //     </div>
-        // </div>
-
-
+        
         <div className="relative min-h-screen overflow-hidden bg-slate-950 flex items-center justify-center px-4 py-6">
 
             {/* Animated gradient background */}
@@ -206,7 +79,7 @@ function Login() {
                         {/* BRAND */}
                         <div className="text-center mb-5">
 
-                            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xl font-bold shadow-lg shadow-indigo-500/30">
+                            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-linear-to-br from-indigo-500 to-purple-600 text-white text-xl font-bold shadow-lg shadow-indigo-500/30">
                                 AI
                             </div>
 

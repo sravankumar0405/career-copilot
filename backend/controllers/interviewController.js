@@ -7,9 +7,11 @@ const generateInterview = async (req, res) => {
 
         const { jobDescription } = req.body;
 
-        const resume = await Resume.findById(
-            req.params.id
-        );
+        const resume = await Resume.findOne({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
 
         if (!resume) {
 

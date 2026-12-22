@@ -23,6 +23,26 @@ const userSchema = new mongoose.Schema(
 
         age: {
             type: Number,
+        },
+
+        targetRole: {
+            type: String,
+            default: ""
+        },
+
+        experience: {
+            type: String,
+            default: ""
+        },
+
+        skills: {
+            type: [String],
+            default: ""
+        },
+
+        profileImage: {
+            type: String,
+            default: ""
         }
 
     },

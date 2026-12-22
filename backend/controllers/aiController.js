@@ -4,10 +4,11 @@ const model = require("../services/geminiService");
 const analyzeResume = async (req, res) => {
     try {
 
-        const resume =
-            await Resume.findById(
-                req.params.id
-            );
+        const resume = await Resume.findOne({
+            _id: req.params.id,
+            user: req.user._id,
+        });
+
 
         if (!resume) {
             return res.status(404).json({

@@ -1,66 +1,131 @@
+const cloudinary = require("../config/cloudinary");
+const streamifier = require("streamifier");
+
 const Resume = require("../models/Resume");
 
-const fs = require("fs");
-const { PDFParse } = require("pdf-parse");
+const pdf = require("pdf-parse");
 
-const uploadResume = async (req, res) => {
-  try {
+const uploadToCloudinary =
+  (fileBuffer) => {
 
-    // Check if file exists
-    if (!req.file) {
-      return res.status(400).json({
-        success: false,
-        message: "Please upload a PDF file",
-      });
-    }
+    return new Promise(
+      (resolve, reject) => {
 
-    // Read uploaded PDF
-    const dataBuffer = fs.readFileSync(
-      req.file.path
+        const stream =
+          cloudinary.uploader.upload_stream(
+
+            {
+              folder:
+                "career-copilot",
+
+              resource_type:
+                "raw"
+            },
+
+            (error, result) => {
+
+              if (error)
+                reject(error);
+
+              else
+                resolve(result);
+
+            }
+
+          );
+
+        streamifier
+          .createReadStream(
+            fileBuffer
+          )
+          .pipe(stream);
+
+      }
     );
 
-    const parser = new PDFParse({
-      data: dataBuffer
-    })
+  };
 
-    // Extract text from PDF
-    const pdfData = await parser.getText()
 
-    console.log(pdfData);
+const uploadResume =
+  async (req, res) => {
 
-    // Save to MongoDB
-    const resume = await Resume.create({
-      user: req.user.id,
+    try {
 
-      fileName:
-        req.file.originalname,
+      if (!req.file) {
 
-      filePath:
-        req.file.path,
+        return res.status(400)
+          .json({
 
-      extractedText:
-        pdfData.text,
-    });
+            success: false,
 
-    res.status(201).json({
-      success: true,
-      message:
-        "Resume uploaded successfully",
-      resume,
-    });
+            message:
+              "No file uploaded"
 
-  } catch (error) {
+          });
 
-    console.error(error);
+      }
 
-    res.status(500).json({
-      success: false,
-      message:
-        error.message,
-    });
+      console.log("Step 1");
 
-  }
-};
+
+      const pdfData =
+        await pdf(
+          req.file.buffer
+        );
+
+      console.log("Step 2");
+
+      const cloudinaryResult =
+        await uploadToCloudinary(
+
+          req.file.buffer
+
+        );
+
+
+      console.log("Step 3");
+
+      const resume =
+        await Resume.create({
+
+          user: req.user.id,
+
+          fileName:
+            req.file.originalname,
+
+          fileUrl:
+            cloudinaryResult.secure_url,
+
+          extractedText:
+            pdfData.text
+
+        });
+
+      res.status(201).json({
+
+        success: true,
+
+        resume
+
+      });
+
+    } catch (error) {
+
+      res.status(500).json({
+
+        success: false,
+
+        message:
+          error.message
+
+      });
+
+    }
+
+  };
+
+
+
 
 module.exports = {
   uploadResume,

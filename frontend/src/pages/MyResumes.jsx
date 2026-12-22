@@ -1,88 +1,10 @@
-// import { useEffect, useState } from "react";
-// import { deleteResume, getMyResumes } from "../services/resumeService";
-// import { Link } from "react-router-dom";
-
-// function MyResumes() {
-//   const [resumes, setResumes] = useState([]);
-
-//   useEffect(() => {
-//     const fetchResumes = async () => {
-//       const data = await getMyResumes();
-
-//       setResumes(data.resumes);
-//     };
-
-//     fetchResumes();
-//   }, []);
-
-//   const handleDelete = async (id) => {
-//     await deleteResume(id);
-
-//     setResumes(resumes.filter((resume) => resume._id !== id));
-//   };
-
-//   return (
-//     <div className="min-h-screen flex flex-col gap-6 justify-center items-center bg-gray-100 p-4">
-//       <h1 className="text-4xl font-semibold text-black-700">MY RESUMES</h1>
-
-//       {resumes.map((resume) => (
-//         <div
-//           className="max-w-6xl mx-auto rounded-lg bg-white p-8"
-//           key={resume._id}
-//         >
-//           <h3 className="uppercase text-md my-3">{resume.fileName}</h3>
-
-//           <div className="flex gap-4">
-//             <button className="cursor-pointer bg-blue-600 text-white px-4 py-1 rounded-md mt-5 hover:bg-blue-700">
-//               <a
-//                 href={`http://localhost:5000/${resume.filePath}`}
-//                 target="_blank"
-//                 rel="noreferrer"
-//               >
-//                 View Resume
-//               </a>
-//             </button>
-
-//             <button className="cursor-pointer bg-blue-600 text-white px-4 py-1 rounded-md mt-5 hover:bg-blue-700">
-//               <Link to={`/resume-analysis/${resume._id}`}>Analyze Resume</Link>
-//             </button>
-
-//             <button className="cursor-pointer bg-blue-600 text-white px-4 py-1 rounded-md mt-5 hover:bg-blue-700">
-//               <Link
-//          
-//                 to={`/jobMatch/${resume._id}`}
-//               >
-//                 Analyzing Match
-//               </Link>
-//             </button>
-
-//             <Link
-//               to={`/mock-interview/${resume._id}`}
-//               className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg"
-//             >
-//               Mock Interview
-//             </Link>
-
-//             <button
-//               className="cursor-pointer bg-blue-600 text-white px-4 py-1 rounded-md mt-5 hover:bg-blue-700 "
-//               onClick={() => handleDelete(resume._id)}
-//             >
-//               Delete
-//             </button>
-//           </div>
-//         </div>
-//       ))}
-//     </div>
-//   );
-// }
-
-// export default MyResumes;
-
-
-
 import { useEffect, useState } from "react";
 import { deleteResume, getMyResumes } from "../services/resumeService";
 import { Link } from "react-router-dom";
+import { Plus } from "lucide-react";
+
+import { toast } from "react-toastify";
+
 
 function MyResumes() {
   const [resumes, setResumes] = useState([]);
@@ -91,11 +13,15 @@ function MyResumes() {
 
   useEffect(() => {
     const fetchResumes = async () => {
+
       try {
+
         const data = await getMyResumes();
         setResumes(data.resumes || []);
+
       } catch (error) {
         console.error("Failed to fetch resumes:", error);
+
       } finally {
         setLoading(false);
       }
@@ -104,47 +30,124 @@ function MyResumes() {
     fetchResumes();
   }, []);
 
-  const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this resume?"
+
+  const handleDelete = (id) => {
+
+    toast.warn(
+      ({ closeToast }) => (
+        <div>
+          <p className="font-semibold text-slate-800">
+            Are you sure you want to delete this resume?
+          </p>
+
+          <div className="flex gap-3 mt-3">
+
+            <button
+              onClick={() => {
+                closeToast();
+                confirmDelete(id);
+              }}
+              className="bg-red-600 text-white px-4 py-2 rounded-lg text-sm"
+            >
+              Yes, Delete
+            </button>
+
+            <button
+              onClick={closeToast}
+              className="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm"
+            >
+              Cancel
+            </button>
+
+          </div>
+        </div>
+      ),
+      {
+        autoClose: false,
+        closeOnClick: false,
+        closeButton: false,
+        draggable: false,
+      }
     );
 
-    if (!confirmed) return;
+  };
+
+  const confirmDelete = async (id) => {
 
     try {
       setDeletingId(id);
+
       await deleteResume(id);
 
       setResumes((prevResumes) =>
         prevResumes.filter((resume) => resume._id !== id)
       );
+
+      toast.success("Resume deleted successfully!");
+
     } catch (error) {
+
       console.error("Failed to delete resume:", error);
-      alert("Unable to delete resume. Please try again.");
+
+      toast.error("Unable to delete resume. Please try again.");
+
     } finally {
       setDeletingId(null);
     }
+
   };
+
+
+  if (loading) {
+
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto" />
+
+          <p className="mt-4 text-slate-500 font-medium">
+            Fetching your Resumes...
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
 
       {/* Page Header */}
-      <div className="mx-auto mb-10 max-w-6xl">
-        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-blue-600">
-          Dashboard
-        </p>
+      <div className="flex justify-between items-center mx-auto mb-10 max-w-6xl">
 
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          My Resumes
-        </h1>
+        <div>
 
-        <p className="mt-3 text-sm text-slate-500 sm:text-base">
-          Manage your uploaded resumes, analyze your skills, and prepare for
-          your next interview.
-        </p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-blue-600">
+            Dashboard
+          </p>
 
-        <div className="mt-6 h-1 w-16 rounded-full bg-blue-600"></div>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            My Resumes
+          </h1>
+
+          <p className="mt-3 text-sm text-slate-500 sm:text-base">
+            Manage your uploaded resumes, analyze your skills, and prepare for
+            your next interview.
+          </p>
+
+          <div className="mt-6 h-1 w-16 rounded-full bg-blue-600"></div>
+
+        </div>
+
+        <Link
+          to="/upload-resume"
+          className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl font-medium shadow-lg shadow-indigo-200 transition-all duration-300 hover:-translate-y-1 cursor-pointer">
+
+          <Plus size={19} />
+
+          Upload Resume
+
+        </Link>
+
       </div>
 
       {/* Resume List */}
@@ -182,7 +185,7 @@ function MyResumes() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
 
               {resumes.map((resume) => (
                 <div
@@ -220,14 +223,15 @@ function MyResumes() {
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
                     <a
-                      href={`http://localhost:5000/${resume.filePath}`}
+                      href={resume.fileUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                     >
                       <span>👁️</span>
-                      View Resume
+                      Download Resume
                     </a>
+    
 
                     <Link
                       to={`/resume-analysis/${resume._id}`}

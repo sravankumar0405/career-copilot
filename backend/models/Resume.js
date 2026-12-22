@@ -13,7 +13,7 @@ const resumeSchema = new mongoose.Schema(
       required: true,
     },
 
-    filePath: {
+    fileUrl: {
       type: String,
       required: true,
     },

@@ -1,15 +1,44 @@
-
 const User = require("../models/User");
 
 // get Route to get all users in the MongoDB database
-const getUser = async (req, res) => {
+const getProfile = async (req, res) => {
 
-    const users = await User.find();
+    try {
 
-    res.json({
-        success: true,
-        users
-    });
+        console.log("Authenticated User:", req.user);
+
+        console.log("User ID:", req.user?.id);
+
+        const user = await User.findById(
+            req.user.id
+        ).select("-password");
+
+        if (!user) {
+
+            return res.status(404).json({
+                success: false,
+                message: "User not found",
+                userId: req.user.id
+            });
+
+        }
+
+        res.status(200).json({
+            success: true,
+            user
+        });
+
+    } catch (error) {
+
+        console.log("Get Profile Error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+
+    }
+
 };
 
 // DELETE route to remove user in the MongoDB (database) using this business logic with the user name 
@@ -41,45 +70,41 @@ const deleteUser = async (req, res) => {
 
 }
 
- // Find user by username and apply modifications and update the user details
-const updateUser = async (req, res) => {
-    const username  = req.params.name; // Get username from URL parmeters
+// Find user by username and apply modifications and update the user details
+const updateProfile = async (
+    req,
+    res
+) => {
+    const {
+        name,
+        targetRole,
+        experience,
+        skills,
+    } = req.body;
 
-    const updates = req.body;   // Get the fields to be updated
-
-    try {
-        const updatedUser = await User.findOneAndUpdate(
-            { name: username },
-            { $set: updates },
+    const user =
+        await User.findByIdAndUpdate(
+            req.user.id,
+            {
+                name,
+                targetRole,
+                experience,
+                skills,
+            },
             {
                 new: true,
-                runValidators: true
             }
-        );
+        ).select("-password");
 
-        // If no user matches the provided username
-        if (!updatedUser) {
-            return res.status(404).json({ message: 'User not found' });
-        }
-
-        // returns Success response successfully
-        res.status(200).json({
-            message: "User updated successfully",
-            user: updatedUser
-        })
-
-    } catch (error) {
-        res.status(500).json({
-            message: 'Something went wrong while updating',
-            error: error.message
-        })
-    }
-
-}
+    res.json({
+        success: true,
+        user,
+    });
+};
 
 
 module.exports = {
-    getUser,
+    getProfile,
     deleteUser,
-    updateUser
+    updateProfile
 }

@@ -8,6 +8,7 @@ import {
 import {
     evaluateAnswer,
 } from "../services/interviewSessionService";
+import { toast } from "react-toastify";
 
 function InterviewSession() {
     const { id } = useParams();
@@ -77,8 +78,8 @@ function InterviewSession() {
 
     const handleSubmit = async () => {
         if (!answer.trim()) {
-            alert(
-                "Please enter your answer"
+            toast.success(
+                "Please Enter Your Answer"
             );
             return;
         }

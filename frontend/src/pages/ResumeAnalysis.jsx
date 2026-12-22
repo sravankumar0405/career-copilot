@@ -32,7 +32,9 @@ function ResumeAnalysis() {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-slate-100">
-                <div className="bg-white p-8 rounded-lg shadow-md">
+                <div className="flex flex-col items-center bg-white p-8 rounded-lg shadow-md">
+
+                    <div className="w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 animate-spin rounded-full"></div>
                     <h2 className="text-xl font-semibold text-gray-700">
                         🤖 AI is analyzing your resume...
                     </h2>

@@ -31,19 +31,27 @@ const getMyResumes =
 
 
 const getResumeById = async (req, res) => {
-     
-    try {
-        const resume = await Resume.findById(
-        req.params.id
-    )
 
-    res.status(200).json({
-        success: true,
-        resume
-    })
+    try {
+        const resume = await Resume.findOne({
+            _id: req.params.id,
+            user: req.user._id
+        })
+
+        if (!resume) {
+      return res.status(404).json({
+        success: false,
+        message: "Resume not found",
+      });
+    }
+
+        res.status(200).json({
+            success: true,
+            resume
+        })
 
     } catch (error) {
-        
+
         res.status(500).json({
             success: false,
             message: error.message
@@ -59,13 +67,13 @@ const deleteResume = async (req, res) => {
     try {
         const resume = await Resume.findById(req.params.id);
 
-        if(!resume) {
+        if (!resume) {
             return res.status(404).json({
                 message: "Resume not Found"
             });
         }
 
-        if(resume.user.toString() !== req.user.id) {
+        if (resume.user.toString() !== req.user.id) {
             return res.status(403).json({
                 message: "Unauthorized"
             })
@@ -80,10 +88,10 @@ const deleteResume = async (req, res) => {
             message: "Resume Deleted"
         });
 
-    } catch(error) {
+    } catch (error) {
 
         res.status(500).json({
-            success:false,
+            success: false,
             message: error.message
         });
     }

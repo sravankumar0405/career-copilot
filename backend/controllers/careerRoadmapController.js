@@ -7,9 +7,12 @@ const generateCareerRoadmap = async (req, res) => {
 
         const { targetRole } = req.body;
 
-        const resume = await Resume.findById(
-            req.params.id
-        );
+        // Fetch latest uploaded resume
+        const resume = await Resume.findOne({
+            user: req.user.id
+        }).sort({
+            createdAt: -1
+        });
 
         if (!resume) {
             return res.status(404).json({

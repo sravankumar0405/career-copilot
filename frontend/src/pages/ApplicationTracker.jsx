@@ -6,6 +6,8 @@ import {
     updateApplication,
     deleteApplication
 } from "../services/applicationService";
+import { toast } from "react-toastify";
+
 
 function ApplicationTracker() {
 
@@ -109,30 +111,91 @@ function ApplicationTracker() {
 
     // DELETE APPLICATION
 
-    const handleDelete = async (id) => {
+    const handleDelete = (id) => {
 
-        const confirmDelete = window.confirm(
-            "Are you sure you want to delete this application?"
+        toast.warn(
+            ({ closeToast }) => (
+                <div>
+                    <p className="font-semibold text-slate-800">
+                        Are you sure you want to delete this application ?
+                    </p>
+
+                    <div className="flex gap-3 mt-3">
+
+                        <button
+                            onClick={() => {
+                                closeToast();
+                                confirmDelete(id);
+                            }}
+                            className="bg-red-600 text-white px-4 py-2 rounded-lg text-sm"
+                        >
+                            Yes, Delete
+                        </button>
+
+                        <button
+                            onClick={closeToast}
+                            className="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg text-sm"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+                </div>
+            ),
+            {
+                autoClose: false,
+                closeOnClick: false,
+                closeButton: false,
+                draggable: false,
+            }
         );
 
-        if (!confirmDelete) return;
+    };
 
+     const confirmDelete = async (id) => {
+    
         try {
 
-            await deleteApplication(id);
+          await deleteApplication(id);
 
             fetchApplications();
-
+    
+          toast.success("Application deleted successfully!");
+    
         } catch (error) {
+    
+          console.error("Failed to delete application:", error);
+    
+          toast.error("Unable to delete application. Please try again.");
+    
+        } 
+    
+      };
 
-            setError(
-                error.response?.data?.message ||
-                "Failed to delete application"
-            );
+    // const handleDelete = async (id) => {
 
-        }
+    //     const confirmDelete = window.confirm(
+    //         "Are you sure you want to delete this application?"
+    //     );
 
-    };
+    //     if (!confirmDelete) return;
+
+    //     try {
+
+    //         await deleteApplication(id);
+
+    //         fetchApplications();
+
+    //     } catch (error) {
+
+    //         setError(
+    //             error.response?.data?.message ||
+    //             "Failed to delete application"
+    //         );
+
+    //     }
+
+    // };
 
 
     // STATISTICS
@@ -160,6 +223,7 @@ function ApplicationTracker() {
 
             <div className="min-h-screen flex items-center justify-center bg-slate-100">
 
+                <div className="w-12 h-12 border-indigo-100 border-t-indigo-600 animate-spin rounded-full"></div>
                 <p className="text-lg text-slate-600">
                     Loading applications...
                 </p>

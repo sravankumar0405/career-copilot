@@ -7,7 +7,7 @@ const { generateCareerRoadmap } = require("../controllers/careerRoadmapControlle
 const router = express.Router();
 
 router.post(
-    "/:id",
+    "/",
     protect,
     generateCareerRoadmap
 );

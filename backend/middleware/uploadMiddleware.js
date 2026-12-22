@@ -1,27 +1,17 @@
 const multer = require("multer");
 
-const storage =
-    multer.diskStorage({
+const storage = multer.memoryStorage();
 
-        destination:
-            (req, file, cb) => {
+const upload = 
+    multer({
 
-                cb(null, "uploads/");
-            },
+        storage,
 
-        filename:
-            (req, file, cb) => {
+        limits: {
+            fileSize:
+            5 * 1024 * 1024
+        }
 
-                cb(
-                    null,
-                    Date.now() +
-                    "-" +
-                    file.originalname
-                );
-            }
     });
-
-const upload =
-    multer({ storage });
 
 module.exports = upload;
