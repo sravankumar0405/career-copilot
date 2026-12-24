@@ -93,7 +93,7 @@ function CareerRoadmap() {
                     <button
                         onClick={handleGenerate}
                         disabled={loading}
-                        className="mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg cursor-pointer"
+                        className={`mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg cursor-pointer `}
                     >
                         {loading
                             ? "Generating..."

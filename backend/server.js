@@ -5,7 +5,6 @@ const helmet = require("helmet");
 
 dotenv.config();
 
-app.use(helmet());
 
 console.log(
   "Gemini API key loaded:",
@@ -48,6 +47,8 @@ connectDB();
 const app = express();
 
 app.use(cors());
+
+app.use(helmet());
 
 app.use(express.json({
   limit: "100kb",

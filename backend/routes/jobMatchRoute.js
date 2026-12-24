@@ -3,7 +3,7 @@ const router = express.Router();
 
 const { body, param } = require("express-validator");
 
-const validateRequest = require("express-validator");
+const validateRequest = require("../middleware/validateRequest");
 
 const protect = require("../middleware/authMiddleware");
 

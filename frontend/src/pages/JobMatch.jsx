@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { matchResume } from "../services/matchJobService";
+import { toast } from "react-toastify";
+
 
 function JobMatch() {
     const { id } = useParams();
@@ -12,7 +14,7 @@ function JobMatch() {
 
     const handleAnalyze = async () => {
         if (!jobDescription.trim()) {
-            alert("Please paste a Job Description");
+            toast.success("Please paste a Job Description");
             return;
         }
 
