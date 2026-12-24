@@ -18,6 +18,21 @@ const resumeSchema = new mongoose.Schema(
       required: true,
     },
 
+    cloudinaryPublicId: {
+      type: String,
+      default: null,
+    },
+
+    cloudinaryResourceType: {
+      type: String,
+      default: "raw",
+    },
+
+    cloudinaryDeliveryType: {
+      type: String,
+      default: "authenticated",
+    },
+
     extractedText: {
       type: String,
       default: ""

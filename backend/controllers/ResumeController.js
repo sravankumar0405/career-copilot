@@ -33,17 +33,9 @@ const getMyResumes =
 const getResumeById = async (req, res) => {
 
     try {
-        const resume = await Resume.findOne({
-            _id: req.params.id,
-            user: req.user._id
-        })
-
-        if (!resume) {
-      return res.status(404).json({
-        success: false,
-        message: "Resume not found",
-      });
-    }
+        const resume = await Resume.findById(
+            req.params.id
+        )
 
         res.status(200).json({
             success: true,

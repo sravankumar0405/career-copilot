@@ -68,17 +68,16 @@ export const getResumeById =
 
 
 export const deleteResume = async (id) => {
-    const token = localStorage.getItem("token");
+  const token = localStorage.getItem("token");
 
-    const response = await axios.delete(
-        `${API_URL}/${id}`,
+  const response = await axios.delete(
+    `${API_URL}/delete/${id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
 
-        {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        }
-    );
-
-    return response.data;
-}
+  return response.data;
+};
